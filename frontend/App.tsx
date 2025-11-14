@@ -6,6 +6,7 @@ import {
   FlatList,
   RefreshControl,
   SafeAreaView,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -55,6 +56,30 @@ type Recipe = {
   };
 };
 
+type RecipeIngredient = {
+  name: string;
+  amount: string;
+  unit: string;
+  notes: string;
+};
+
+type IngredientMacros = {
+  ingredient: string;
+  calories: number | null;
+  protein: number | null;
+  carbs: number | null;
+  fat: number | null;
+};
+
+type RecipeRunResult = {
+  title: string;
+  servings: string;
+  ingredients: RecipeIngredient[];
+  steps: string[];
+  notes: string[];
+  macros: IngredientMacros[];
+};
+
 function FeedScreen() {
   return (
     <SafeAreaView style={styles.screenContainer}>
@@ -69,6 +94,15 @@ function FeedScreen() {
 function AddRecipeScreen() {
   const [url, setUrl] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [result, setResult] = useState<RecipeRunResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const formatMacro = (value: number | null, suffix = '') => {
+    if (value === null || typeof value === 'undefined') {
+      return 'N/A';
+    }
+    return `${Math.round(value)}${suffix}`;
+  };
 
   const handleSubmit = useCallback(() => {
     if (!url.trim()) {
@@ -76,32 +110,134 @@ function AddRecipeScreen() {
       return;
     }
 
-    setSubmitting(true);
-    setTimeout(() => {
-      Alert.alert('Recify', 'Thanks! We will fetch that recipe soon.');
-      setUrl('');
-      setSubmitting(false);
-    }, 600);
+    const run = async () => {
+      try {
+        setSubmitting(true);
+        setError(null);
+        setResult(null);
+        const response = await fetch(`${API_URL}/recipes/run`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ url }),
+        });
+
+        if (!response.ok) {
+          const err = await response.json();
+          throw new Error(err.detail || 'Unable to parse that recipe');
+        }
+
+        const data = await response.json();
+        setResult(data);
+        setUrl('');
+      } catch (err: any) {
+        setError(err.message);
+      } finally {
+        setSubmitting(false);
+      }
+    };
+
+    run();
   }, [url]);
 
   return (
     <SafeAreaView style={styles.screenContainer}>
-      <Text style={styles.title}>Add Recipe</Text>
-      <Text style={styles.subtitle}>Paste any public recipe link and we will parse the macros.</Text>
+      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        <Text style={styles.title}>Add Recipe</Text>
+        <Text style={styles.subtitle}>Paste any TikTok link and we will pull the recipe + macros.</Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="https://example.com/favorite-recipe"
-        placeholderTextColor="#6d758f"
-        value={url}
-        onChangeText={setUrl}
-        autoCapitalize="none"
-        keyboardType="url"
-      />
+        <TextInput
+          style={styles.input}
+          placeholder="https://www.tiktok.com/..."
+          placeholderTextColor="#6d758f"
+          value={url}
+          onChangeText={setUrl}
+          autoCapitalize="none"
+          keyboardType="url"
+        />
 
-      <TouchableOpacity style={styles.button} onPress={handleSubmit} disabled={submitting}>
-        <Text style={styles.buttonText}>{submitting ? 'Submitting…' : 'Save Recipe'}</Text>
-      </TouchableOpacity>
+        <TouchableOpacity style={styles.button} onPress={handleSubmit} disabled={submitting}>
+          <Text style={styles.buttonText}>{submitting ? 'Analyzing…' : 'Parse Recipe'}</Text>
+        </TouchableOpacity>
+
+        {submitting && (
+          <View style={styles.inlineLoading}>
+            <ActivityIndicator color="#f25c54" />
+            <Text style={styles.loadingText}>Crunching the numbers...</Text>
+          </View>
+        )}
+
+        {error && <Text style={styles.error}>{error}</Text>}
+
+        {result && (
+          <View style={styles.resultCard}>
+            <Text style={styles.resultTitle}>{result.title}</Text>
+            {!!result.servings && (
+              <Text style={styles.resultSubtitle}>Servings: {result.servings}</Text>
+            )}
+
+            <View style={styles.section}>
+              <Text style={styles.sectionTitle}>Ingredients</Text>
+              {result.ingredients.length === 0 && (
+                <Text style={styles.emptyLabel}>No ingredients returned.</Text>
+              )}
+              {result.ingredients.map((ingredient, index) => (
+                <View key={`${ingredient.name}-${index}`} style={styles.ingredientRow}>
+                  <Text style={styles.ingredientName}>{ingredient.name}</Text>
+                  <Text style={styles.ingredientDetails}>
+                    {[ingredient.amount, ingredient.unit].filter(Boolean).join(' ')}
+                    {ingredient.notes ? ` • ${ingredient.notes}` : ''}
+                  </Text>
+                </View>
+              ))}
+            </View>
+
+            <View style={styles.section}>
+              <Text style={styles.sectionTitle}>Steps</Text>
+              {result.steps.length === 0 && <Text style={styles.emptyLabel}>No steps returned.</Text>}
+              {result.steps.map((step, index) => (
+                <Text key={index} style={styles.stepText}>
+                  {index + 1}. {step}
+                </Text>
+              ))}
+            </View>
+
+            <View style={styles.section}>
+              <Text style={styles.sectionTitle}>Macros (per 100g)</Text>
+              {result.macros.length === 0 && <Text style={styles.emptyLabel}>No macros found.</Text>}
+              {result.macros.map((macro, index) => (
+                <View key={`${macro.ingredient}-${index}`} style={styles.macroCard}>
+                  <Text style={styles.macroIngredient}>{macro.ingredient}</Text>
+                  <Text style={styles.macroLine}>
+                    Calories: <Text style={styles.macroValue}>{formatMacro(macro.calories)}</Text>
+                  </Text>
+                  <Text style={styles.macroLine}>
+                    Protein: <Text style={styles.macroValue}>{formatMacro(macro.protein, 'g')}</Text>
+                  </Text>
+                  <Text style={styles.macroLine}>
+                    Carbs: <Text style={styles.macroValue}>{formatMacro(macro.carbs, 'g')}</Text>
+                  </Text>
+                  <Text style={styles.macroLine}>
+                    Fat: <Text style={styles.macroValue}>{formatMacro(macro.fat, 'g')}</Text>
+                  </Text>
+                </View>
+              ))}
+            </View>
+
+            {result.notes.length > 0 && (
+              <View style={styles.section}>
+                <Text style={styles.sectionTitle}>Notes</Text>
+                {result.notes.map((note, idx) => (
+                  <Text key={idx} style={styles.noteText}>
+                    • {note}
+                  </Text>
+                ))}
+              </View>
+            )}
+          </View>
+        )}
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -207,6 +343,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#0e1016',
     padding: 24,
   },
+  scrollContent: {
+    paddingBottom: 48,
+  },
   loadingContainer: {
     flex: 1,
     backgroundColor: '#0e1016',
@@ -286,9 +425,81 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
   },
+  inlineLoading: {
+    marginTop: 16,
+    alignItems: 'center',
+  },
   emptyState: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  resultCard: {
+    backgroundColor: '#1b1f2b',
+    borderRadius: 18,
+    padding: 20,
+    marginTop: 24,
+  },
+  resultTitle: {
+    color: '#fff',
+    fontSize: 22,
+    fontWeight: '700',
+  },
+  resultSubtitle: {
+    color: '#a8b0c8',
+    marginTop: 4,
+  },
+  section: {
+    marginTop: 20,
+  },
+  sectionTitle: {
+    color: '#fff',
+    fontSize: 18,
+    fontWeight: '600',
+    marginBottom: 12,
+  },
+  ingredientRow: {
+    marginBottom: 10,
+  },
+  ingredientName: {
+    color: '#fff',
+    fontWeight: '600',
+  },
+  ingredientDetails: {
+    color: '#a8b0c8',
+    fontSize: 12,
+  },
+  emptyLabel: {
+    color: '#a8b0c8',
+    fontStyle: 'italic',
+  },
+  stepText: {
+    color: '#fff',
+    marginBottom: 8,
+    lineHeight: 20,
+  },
+  macroCard: {
+    backgroundColor: '#141823',
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 12,
+  },
+  macroIngredient: {
+    color: '#fff',
+    fontWeight: '600',
+    marginBottom: 8,
+  },
+  macroLine: {
+    color: '#a8b0c8',
+    marginBottom: 4,
+  },
+  macroValue: {
+    color: '#fff',
+    fontWeight: '600',
+  },
+  noteText: {
+    color: '#a8b0c8',
+    marginBottom: 6,
+    lineHeight: 18,
   },
 });

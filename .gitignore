@@ -12,3 +12,11 @@ web-build/
 
 # OS
 .DS_Store
+
+# Secrets
+*.env
+
+# Data
+*.mp4
+*.wav
+*.csv
