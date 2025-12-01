@@ -1,0 +1,31 @@
+:root {
+  --background: #f3eadf;
+  --slate: #4f5665;
+  --card: #5a616d;
+  --accent: #9c6b5d;
+  --text-primary: #f9f3ef;
+  --sub-text: #d9d1c7;
+  --muted: #8d8378;
+  --input-bg: #ffffff;
+  --input-text: #312f2b;
+  --soft-shadow: 0 12px 32px rgba(79, 86, 101, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--slate);
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+}
+
+button {
+  font-family: inherit;
+}
+
+p {
+  margin: 0;
+}

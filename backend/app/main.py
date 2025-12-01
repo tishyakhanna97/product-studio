@@ -1,11 +1,23 @@
 from __future__ import annotations
 
+from pathlib import Path
+import csv
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, HttpUrl
 
 from .macro_extract import get_nutrition_info
+from .models import (
+    IngredientMacros,
+    MacroBreakdown,
+    Recipe,
+    RecipeDetail,
+    RecipeIngredient,
+    RecipeRunRequest,
+    RecipeRunResponse,
+)
 from .recipe_ingestion import transcribe_tiktok_and_extract_recipe
+from .recipes_data import RECIPE_DATA
 
 app = FastAPI(title="Recify Backend", version="0.1.0")
 
@@ -18,63 +30,61 @@ app.add_middleware(
 )
 
 
-class MacroBreakdown(BaseModel):
-    protein: int
-    carbs: int
-    fat: int
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+CSV_PATH = DATA_DIR / "recipes.csv"
 
 
-class Recipe(BaseModel):
-    id: int
-    name: str
-    macros: MacroBreakdown
+def _seed_recipes() -> tuple[list[Recipe], dict[int, RecipeDetail]]:
+    recipes: list[Recipe] = []
+    details: dict[int, RecipeDetail] = {}
+    for entry in RECIPE_DATA:
+        recipe = Recipe(id=entry["id"], name=entry["name"], macros=entry["macros"])
+        recipes.append(recipe)
+        details[entry["id"]] = RecipeDetail(
+            id=entry["id"],
+            name=entry["name"],
+            macros=entry["macros"],
+            ingredients=entry["ingredients"],
+        )
+    return recipes, details
 
 
-class RecipeIngredient(BaseModel):
-    name: str
-    amount: str
-    unit: str
-    notes: str
+def load_recipes_from_csv() -> tuple[list[Recipe], dict[int, RecipeDetail]]:
+    if not CSV_PATH.exists():
+        return _seed_recipes()
+
+    recipes: list[Recipe] = []
+    details: dict[int, RecipeDetail] = {}
+    with CSV_PATH.open(newline="", encoding="utf-8") as csv_file:
+        reader = csv.DictReader(csv_file)
+        for row in reader:
+            try:
+                macros = MacroBreakdown(
+                    protein=int(row["protein"]),
+                    carbs=int(row["carbs"]),
+                    fat=int(row["fat"]),
+                )
+                recipe = Recipe(
+                    id=int(row["id"]),
+                    name=row["name"],
+                    macros=macros,
+                )
+                recipes.append(recipe)
+                ingredients_raw = row.get("ingredients", "")
+                ingredients = [item.strip() for item in ingredients_raw.split("|") if item.strip()]
+                details[recipe.id] = RecipeDetail(
+                    id=recipe.id,
+                    name=recipe.name,
+                    macros=macros,
+                    ingredients=ingredients,
+                )
+            except (KeyError, ValueError):
+                continue
+
+    return (recipes, details) if recipes else _seed_recipes()
 
 
-class IngredientMacros(BaseModel):
-    ingredient: str
-    calories: float | None = None
-    protein: float | None = None
-    carbs: float | None = None
-    fat: float | None = None
-
-
-class RecipeRunRequest(BaseModel):
-    url: HttpUrl
-
-
-class RecipeRunResponse(BaseModel):
-    title: str
-    servings: str
-    ingredients: list[RecipeIngredient]
-    steps: list[str]
-    notes: list[str]
-    macros: list[IngredientMacros]
-
-
-RECIPES = [
-    Recipe(
-        id=1,
-        name="Mediterranean Chickpea Bowl",
-        macros=MacroBreakdown(protein=22, carbs=48, fat=14),
-    ),
-    Recipe(
-        id=2,
-        name="Spicy Salmon Tacos",
-        macros=MacroBreakdown(protein=28, carbs=35, fat=18),
-    ),
-    Recipe(
-        id=3,
-        name="Green Goddess Smoothie",
-        macros=MacroBreakdown(protein=12, carbs=30, fat=9),
-    ),
-]
+RECIPES, RECIPE_DETAILS = load_recipes_from_csv()
 
 
 @app.get("/health")
@@ -85,6 +95,14 @@ def health_check():
 @app.get("/recipes", response_model=list[Recipe])
 def list_recipes():
     return RECIPES
+
+
+@app.get("/recipes/{recipe_id}", response_model=RecipeDetail)
+def get_recipe(recipe_id: int):
+    recipe = RECIPE_DETAILS.get(recipe_id)
+    if not recipe:
+        raise HTTPException(status_code=404, detail="Recipe not found")
+    return recipe
 
 
 def run_recipe_flow(url: str) -> RecipeRunResponse:

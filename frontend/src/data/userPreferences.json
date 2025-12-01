@@ -1,0 +1,10 @@
+{
+  "goalIndex": 1,
+  "dietType": "Vegan",
+  "dailyMacros": {
+    "calories": 2100,
+    "protein": 120,
+    "carbs": 240,
+    "fat": 70
+  }
+}

@@ -1,0 +1,749 @@
+/*!***********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[3]!./src/components/AddRecipeForm.module.css ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************/
+.AddRecipeForm_container__8nnT6 {
+  padding: 24px;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+}
+
+.AddRecipeForm_backButton__3q_I1 {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 18px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.AddRecipeForm_title__21TAy {
+  color: var(--slate);
+  font-size: 32px;
+  font-weight: 800;
+  text-align: center;
+  margin: 0;
+}
+
+.AddRecipeForm_subtitle__BGZyy {
+  color: var(--muted);
+  text-align: center;
+  font-size: 14px;
+  margin: 0 auto 12px;
+  max-width: 520px;
+}
+
+.AddRecipeForm_form__i9bIi {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.AddRecipeForm_input__qSc_e {
+  background: var(--input-bg);
+  border-radius: 14px;
+  padding: 16px;
+  border: 2px solid var(--accent);
+  color: var(--input-text);
+  font-size: 16px;
+  outline: none;
+  width: 100%;
+  box-shadow: var(--soft-shadow);
+}
+
+.AddRecipeForm_input__qSc_e:focus {
+  border-color: #b67f71;
+}
+
+.AddRecipeForm_submitButton__NZ0SO {
+  background: var(--accent);
+  border-radius: 14px;
+  padding: 16px;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.AddRecipeForm_submitButton__NZ0SO:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 640px) {
+  .AddRecipeForm_container__8nnT6 {
+    padding: 24px 16px 16px;
+  }
+
+  .AddRecipeForm_backButton__3q_I1 {
+    top: 8px;
+    left: 8px;
+  }
+}
+
+/*!**************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[3]!./src/components/BottomActionsBar.module.css ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************/
+.BottomActionsBar_bottomSection__fA_vj {
+  margin-top: 32px;
+  padding: 0 16px 32px;
+  position: -webkit-sticky;
+  position: sticky;
+  bottom: 0;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.BottomActionsBar_bottomButtons__WboJM {
+  background: var(--slate);
+  border-radius: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 8px;
+  gap: 8px;
+  padding: 12px;
+  box-shadow: var(--soft-shadow);
+}
+
+.BottomActionsBar_bottomButton__3fRhr {
+  background: var(--accent);
+  color: var(--text-primary);
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.BottomActionsBar_bottomButton__3fRhr:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+.BottomActionsBar_addButton__ar_4l {
+  background: var(--accent);
+  width: 72px;
+  height: 72px;
+  border-radius: 36px;
+  border: 6px solid var(--slate);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -36px auto 0;
+  color: var(--text-primary);
+  font-size: 32px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.BottomActionsBar_addButton__ar_4l:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 720px) {
+  .BottomActionsBar_bottomButtons__WboJM {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/*!*************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[3]!./src/components/GoalPreferences.module.css ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************/
+.GoalPreferences_container__sHc6w {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.GoalPreferences_title__MqpSV {
+  color: var(--slate);
+  font-size: 32px;
+  font-weight: 800;
+  text-align: center;
+  margin: 0;
+}
+
+.GoalPreferences_subtitle__aDdZX {
+  color: var(--muted);
+  text-align: center;
+  margin: -4px auto 12px;
+  font-size: 14px;
+  max-width: 520px;
+}
+
+.GoalPreferences_section__jKPtq {
+  margin-bottom: 12px;
+}
+
+.GoalPreferences_sectionLabel__vGRau {
+  color: var(--slate);
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.GoalPreferences_sliderWrapper__8gNkg {
+  background: var(--slate);
+  border-radius: 20px;
+  padding: 24px 16px;
+  box-shadow: var(--soft-shadow);
+}
+
+.GoalPreferences_sliderTrack__PN_fn {
+  height: 4px;
+  background: var(--sub-text);
+  border-radius: 2px;
+  position: relative;
+}
+
+.GoalPreferences_sliderThumb__kmaF_ {
+  position: absolute;
+  top: -10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--accent);
+  border: 3px solid var(--background);
+  transform: translateX(-12px);
+  transition: left 0.15s ease;
+}
+
+.GoalPreferences_sliderLabels__ZSkZ2 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 16px;
+  grid-gap: 8px;
+  gap: 8px;
+}
+
+.GoalPreferences_sliderLabelWrapper__BxiW5 {
+  background: transparent;
+  border: none;
+  color: var(--sub-text);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.GoalPreferences_sliderLabel__WwCNu {
+  font-weight: 700;
+  transition: color 0.1s ease;
+}
+
+.GoalPreferences_sliderLabelActive__hnLoC {
+  color: var(--text-primary);
+}
+
+.GoalPreferences_dietPill__TmWcc {
+  background: var(--slate);
+  border-radius: 999px;
+  padding: 12px 24px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.GoalPreferences_dietText__ivwA6 {
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.GoalPreferences_macrosGrid__zYVe0 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-gap: 12px;
+  gap: 12px;
+}
+
+.GoalPreferences_macroCard__X9oep {
+  background: var(--slate);
+  border-radius: 16px;
+  padding: 18px 16px;
+  text-align: center;
+  box-shadow: var(--soft-shadow);
+}
+
+.GoalPreferences_macroValue__khGhn {
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.GoalPreferences_macroLabel__3OXoe {
+  color: var(--sub-text);
+  margin: 6px 0 0;
+  font-size: 12px;
+}
+
+.GoalPreferences_button__cih91 {
+  background: var(--accent);
+  color: var(--text-primary);
+  border-radius: 24px;
+  padding: 16px;
+  border: none;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: var(--soft-shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.GoalPreferences_button__cih91:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+}
+
+/*!********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[3]!./src/components/HeroHeader.module.css ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************/
+.HeroHeader_hero__V8NoN {
+  height: 280px;
+  border-bottom-left-radius: 32px;
+  border-bottom-right-radius: 32px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.HeroHeader_heroShade__unA2m {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.45));
+}
+
+.HeroHeader_heroContent__vrX63 {
+  width: 100%;
+  padding: 0 24px 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.HeroHeader_heroBar__lB6F4 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.HeroHeader_heroBarActions__rGkJl {
+  display: flex;
+  gap: 12px;
+}
+
+.HeroHeader_heroButton__WJ7rJ {
+  background: rgba(0, 0, 0, 0.4);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.HeroHeader_heroButton__WJ7rJ:hover {
+  transform: translateY(-1px);
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/*!***********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[3]!./src/components/MyRecipesList.module.css ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************/
+.MyRecipesList_container__CTk1G {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.MyRecipesList_title__eck_u {
+  color: var(--slate);
+  font-size: 32px;
+  font-weight: 800;
+  text-align: center;
+  margin: 0;
+}
+
+.MyRecipesList_subtitle__rUVDf {
+  color: var(--muted);
+  text-align: center;
+  margin: -4px 0 18px;
+  font-size: 14px;
+}
+
+.MyRecipesList_loadingRow__F16c7 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.MyRecipesList_spinner__msGcx {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid rgba(156, 107, 93, 0.2);
+  border-top-color: var(--accent);
+  animation: MyRecipesList_spin__ry4Lh 1s linear infinite;
+}
+
+@keyframes MyRecipesList_spin__ry4Lh {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.MyRecipesList_loadingText__jnkh6 {
+  color: var(--slate);
+  font-weight: 700;
+}
+
+.MyRecipesList_errorBox__mM362 {
+  background: #f8d7da;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.MyRecipesList_errorText__gxUS3 {
+  color: #842029;
+  text-align: center;
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.MyRecipesList_retryButton__ke_dG {
+  display: block;
+  margin: 0 auto;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: var(--text-primary);
+  border-radius: 12px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.MyRecipesList_emptyState__lMLQ6 {
+  color: var(--muted);
+  text-align: center;
+  font-style: italic;
+  margin: 12px 0;
+}
+
+.MyRecipesList_recipeCard__3VTqE {
+  background: var(--slate);
+  color: var(--text-primary);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 12px;
+  text-align: left;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  box-shadow: var(--soft-shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.MyRecipesList_recipeCard__3VTqE:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.2);
+}
+
+.MyRecipesList_recipeName__EIONz {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.MyRecipesList_macrosRow__CeDIm {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.MyRecipesList_macroLabel__33z5z {
+  color: var(--sub-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.MyRecipesList_macroValue__yiL6A {
+  color: var(--text-primary);
+  font-weight: 800;
+}
+
+.MyRecipesList_refreshButton__hp6s1,
+.MyRecipesList_addButton__sTIwC {
+  align-self: center;
+  background: var(--accent);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 24px;
+  padding: 12px 24px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--soft-shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.MyRecipesList_addButton__sTIwC {
+  padding: 14px 32px;
+  font-size: 16px;
+}
+
+.MyRecipesList_refreshButton__hp6s1:hover,
+.MyRecipesList_addButton__sTIwC:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.2);
+}
+
+/*!***************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[3]!./src/components/RecipeDetailsCard.module.css ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************/
+.RecipeDetailsCard_detailsCard__tE1rn {
+  background: var(--slate);
+  margin: -36px 16px 0;
+  border-radius: 28px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.RecipeDetailsCard_titleRow__Cx9eX {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.RecipeDetailsCard_recipeTitle__Qn_Jj {
+  color: var(--text-primary);
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.RecipeDetailsCard_sectionLabel__u26tj {
+  color: var(--sub-text);
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.RecipeDetailsCard_macroCard__3TJr0 {
+  background: var(--accent);
+  padding: 16px 18px;
+  border-radius: 12px;
+  min-width: 160px;
+  text-align: center;
+}
+
+.RecipeDetailsCard_macroTitle__K3ykd {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.RecipeDetailsCard_macroLine__3_BZN {
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 20px;
+  margin: 0;
+}
+
+.RecipeDetailsCard_servingsRow__D20OA {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  grid-gap: 12px;
+  gap: 12px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.RecipeDetailsCard_servingButton__tc7o9 {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 2px solid var(--accent);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.RecipeDetailsCard_servingsInfo__b9kUU {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.RecipeDetailsCard_servingsValue__PB1hz {
+  color: var(--text-primary);
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.RecipeDetailsCard_servingsLabel__y_G_h {
+  color: var(--sub-text);
+  font-size: 14px;
+  margin: 0;
+}
+
+.RecipeDetailsCard_measurementButton__aqidu {
+  grid-column: span 2;
+  background: var(--accent);
+  border-radius: 12px;
+  padding: 12px 16px;
+  border: none;
+  color: var(--text-primary);
+  height: 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.RecipeDetailsCard_measurementText__PNSgu {
+  font-size: 14px;
+}
+
+.RecipeDetailsCard_measurementLabel__H2R2T {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.RecipeDetailsCard_ingredientRow__ahWLO {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #6b707c;
+}
+
+.RecipeDetailsCard_ingredientName__vK5nP {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.RecipeDetailsCard_ingredientDetails__IIyZR {
+  color: var(--sub-text);
+  margin: 4px 0 0;
+}
+
+.RecipeDetailsCard_subButton__c2qrP {
+  background: var(--accent);
+  color: var(--text-primary);
+  border-radius: 8px;
+  padding: 8px 18px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .RecipeDetailsCard_detailsCard__tE1rn {
+    margin: -36px 12px 0;
+    padding: 20px;
+  }
+
+  .RecipeDetailsCard_servingsRow__D20OA {
+    grid-template-columns: repeat(2, auto);
+  }
+
+  .RecipeDetailsCard_measurementButton__aqidu {
+    grid-column: span 2;
+  }
+}
+
+/*!*******************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[7].use[3]!./src/app/page.module.css ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************/
+.page_page__ZU32B {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--slate);
+  display: flex;
+  flex-direction: column;
+}
+
+.page_shell__fAVH1 {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 16px 160px;
+  width: 100%;
+}
+
+.page_contentBlock__fy8R3 {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 24px;
+  box-shadow: var(--soft-shadow);
+  -webkit-backdrop-filter: blur(4px);
+          backdrop-filter: blur(4px);
+}
+
+.page_detailContainer__3xsIY {
+  padding-bottom: 96px;
+}
+
+.page_detailLoading__rI6aW {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 0;
+}
+
+.page_spinner__1WnEQ {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid rgba(156, 107, 93, 0.2);
+  border-top-color: var(--accent);
+  animation: page_spin__W_8_q 1s linear infinite;
+}
+
+.page_loadingText__wOmqI {
+  color: var(--slate);
+  font-weight: 700;
+}
+
+@keyframes page_spin__W_8_q {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.page_error__Jil8M {
+  color: #c0392b;
+  margin-top: 16px;
+  text-align: center;
+  font-weight: 800;
+}
+

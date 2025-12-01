@@ -1,0 +1,150 @@
+.container {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  color: var(--slate);
+  font-size: 32px;
+  font-weight: 800;
+  text-align: center;
+  margin: 0;
+}
+
+.subtitle {
+  color: var(--muted);
+  text-align: center;
+  margin: -4px 0 18px;
+  font-size: 14px;
+}
+
+.loadingRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid rgba(156, 107, 93, 0.2);
+  border-top-color: var(--accent);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loadingText {
+  color: var(--slate);
+  font-weight: 700;
+}
+
+.errorBox {
+  background: #f8d7da;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.errorText {
+  color: #842029;
+  text-align: center;
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.retryButton {
+  display: block;
+  margin: 0 auto;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: var(--text-primary);
+  border-radius: 12px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.emptyState {
+  color: var(--muted);
+  text-align: center;
+  font-style: italic;
+  margin: 12px 0;
+}
+
+.recipeCard {
+  background: var(--slate);
+  color: var(--text-primary);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 12px;
+  text-align: left;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  box-shadow: var(--soft-shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.recipeCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.2);
+}
+
+.recipeName {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.macrosRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.macroLabel {
+  color: var(--sub-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.macroValue {
+  color: var(--text-primary);
+  font-weight: 800;
+}
+
+.refreshButton,
+.addButton {
+  align-self: center;
+  background: var(--accent);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 24px;
+  padding: 12px 24px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--soft-shadow);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.addButton {
+  padding: 14px 32px;
+  font-size: 16px;
+}
+
+.refreshButton:hover,
+.addButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.2);
+}

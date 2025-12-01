@@ -1,10 +1,11 @@
-# Recify Mobile App
+# Recify Web (Next.js)
 
-React Native + Expo client for the Recify login screen.
+Next.js app for browsing saved recipes, viewing macro details, and adjusting goals.
 
-## Scripts
+## Getting started
 
-- `npm install`
-- `npm run start`
+1) `npm install`
+2) `npm run dev`
+3) Open `http://localhost:3000`
 
-Set `EXPO_PUBLIC_API_URL` to point at the FastAPI server when running.
+Set `NEXT_PUBLIC_API_URL` to point at the FastAPI server when running.
